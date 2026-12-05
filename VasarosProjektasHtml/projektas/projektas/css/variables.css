@@ -1,0 +1,29 @@
+:root {
+  /* Colors */
+  --color-primary-teal: #014e56;
+  --color-primary-coral: #f67e7e;
+  --color-white: #ffffff;
+
+  --color-secondary-rapture-blue: #79c8c7;
+  --color-secondary-police-blue: #2c6269;
+  --color-secondary-deep-jungle: #004047;
+  --color-secondary-sacramento: #012f34;
+  --color-secondary-dark-green: #002529;
+
+  --color-text-light: rgba(255, 255, 255, 0.6);
+
+  /* Typography */
+  --font-family: 'Livvic', sans-serif;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Spacing */
+  --container-max: 1440px;
+  --container-padding: 165px;
+  --container-padding-tablet: 48px;
+  --container-padding-mobile: 24px;
+
+  /* Radius */
+  --radius-pill: 24px;
+}

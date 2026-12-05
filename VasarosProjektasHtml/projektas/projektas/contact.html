@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/favicon-32x32.png" />
+  <title>myteam | Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Livvic:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ===== HERO / HEADER ===== -->
+  <header class="hero-page">
+    <div class="shape-layer">
+      <img class="shape-contact-1" src="assets/bg-pattern-about-2-contact-1.svg" alt="" />
+      <img class="shape-contact-2" src="assets/bg-pattern-contact-2.svg" alt="" />
+    </div>
+    <div class="site-header">
+      <a href="index.html" class="logo">myteam</a>
+      <nav class="main-nav">
+        <a href="index.html">home</a>
+        <a href="about.html">about</a>
+      </nav>
+      <div class="header-actions">
+        <a href="contact.html" class="btn btn-outline">contact us</a>
+        <button class="nav-toggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="container">
+      <h1 class="page-title">Contact</h1>
+
+      <div class="contact-grid">
+        <div>
+          <h2 class="contact-ask-title">Ask us about</h2>
+
+          <div class="contact-topic-list">
+            <div class="contact-topic">
+              <div class="contact-topic-icon"><img src="assets/icon-person.svg" alt="" aria-hidden="true" /></div>
+              <p class="contact-topic-text">The quality of our talent network</p>
+            </div>
+            <div class="contact-topic">
+              <div class="contact-topic-icon"><img src="assets/icon-cog.svg" alt="" aria-hidden="true" /></div>
+              <p class="contact-topic-text">Usage &amp; implementation of our software</p>
+            </div>
+            <div class="contact-topic">
+              <div class="contact-topic-icon"><img src="assets/icon-chart.svg" alt="" aria-hidden="true" /></div>
+              <p class="contact-topic-text">How we help drive innovation</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" novalidate>
+          <input class="form-field" type="text" name="name" placeholder="Name" required />
+          <input class="form-field" type="email" name="email" placeholder="Email Address" required />
+          <input class="form-field" type="text" name="company" placeholder="Company Name" />
+          <input class="form-field" type="text" name="title" placeholder="Title" />
+          <textarea class="form-field" name="message" placeholder="Message" rows="3"></textarea>
+          <button type="submit" class="btn btn-solid">submit</button>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="logo">myteam</p>
+          <nav class="footer-nav">
+            <a href="index.html">home</a>
+            <a href="about.html">about</a>
+          </nav>
+        </div>
+
+        <address class="footer-address">
+          987 Hillcrest Lane<br />
+          Irvine, CA<br />
+          California 92714<br />
+          Call Us : 949-833-7432
+        </address>
+
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><img src="assets/icon-facebook.svg" alt="" /></a>
+          <a href="#" aria-label="Pinterest"><img src="assets/icon-pinterest.svg" alt="" /></a>
+          <a href="#" aria-label="Twitter"><img src="assets/icon-twitter.svg" alt="" /></a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">Copyright 2020. All Rights Reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+// =============================================
+// Simple fetch() examples for students
+// Free test API: https://jsonplaceholder.typicode.com
+// =============================================
+
+const API_URL = 'https://jsonplaceholder.typicode.com';
+
+// ---------------------------------------------
+// 1. GET with .then() – the "classic" way
+// ---------------------------------------------
+fetch(`${API_URL}/users/1`)
+  .then((response) => response.json()) // turn the response into a JS object
+  .then((user) => {
+    console.log('1) User:', user.name);
+  })
+  .catch((error) => {
+    console.error('1) Something went wrong:', error);
+  });
+
+// ---------------------------------------------
+// 2. GET with async / await – easier to read
+// ---------------------------------------------
+async function getPosts() {
+  try {
+    const response = await fetch(`${API_URL}/posts?_limit=5`);
+
+    // fetch does NOT throw on 404 / 500, so we check ourselves
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
+    }
+
+    const posts = await response.json();
+    console.log('2) Posts:', posts);
+    return posts;
+  } catch (error) {
+    console.error('2) Could not load posts:', error.message);
+    return [];
+  }
+}
+
+// ---------------------------------------------
+// 3. POST – send data to the server
+// ---------------------------------------------
+async function createPost() {
+  const newPost = {
+    title: 'My first post',
+    body: 'Learning fetch is fun!',
+    userId: 1,
+  };
+
+  const response = await fetch(`${API_URL}/posts`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(newPost), // object -> JSON text
+  });
+
+  const savedPost = await response.json();
+  console.log('3) Created post:', savedPost); // the server returns it with an id
+}
+
+// ---------------------------------------------
+// 4. Show the data on the page
+// ---------------------------------------------
+async function showPostsOnPage() {
+  const posts = await getPosts();
+
+  const list = document.createElement('ul');
+  posts.forEach((post) => {
+    const li = document.createElement('li');
+    li.textContent = post.title;
+    list.appendChild(li);
+  });
+
+  document.body.appendChild(list);
+}
+
+showPostsOnPage();
+createPost();
