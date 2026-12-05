@@ -1,0 +1,83 @@
+### Start the app with ADMIN_EMAIL=admin@recipes.lt and ADMIN_PASSWORD=choose-a-long-password.
+### Run the requests top to bottom; paste the tokens and ids into the variables.
+
+@base = http://localhost:8080
+@adminToken = paste-admin-token-here
+@userToken = paste-user-token-here
+@categoryId = 1
+@recipeId = 1
+
+### Admin login
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{"email":"admin@recipes.lt","password":"choose-a-long-password"}
+
+### Register a user
+POST {{base}}/api/auth/register
+Content-Type: application/json
+
+{"name":"Ona","email":"user@recipes.lt","password":"user-password-1"}
+
+### User login
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{"email":"user@recipes.lt","password":"user-password-1"}
+
+### Who am I?
+GET {{base}}/api/auth/me
+Authorization: Bearer {{userToken}}
+
+### Admin creates a category
+POST {{base}}/api/categories
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"name":"Soups"}
+
+### Categories (public)
+GET {{base}}/api/categories
+
+### User creates a recipe
+POST {{base}}/api/recipes
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{"title":"Tomato soup","description":"Cook tomatoes, blend, season.","categoryId":{{categoryId}}}
+
+### Public list: filter + sort + page
+GET {{base}}/api/recipes?categoryId={{categoryId}}&q=soup&sort=title,asc&page=0&size=10
+
+### My recipes
+GET {{base}}/api/recipes/mine
+Authorization: Bearer {{userToken}}
+
+### Comment
+POST {{base}}/api/recipes/{{recipeId}}/comments
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{"text":"Delicious!"}
+
+### Comments (public)
+GET {{base}}/api/recipes/{{recipeId}}/comments
+
+### Admin hides the recipe
+PATCH {{base}}/api/recipes/{{recipeId}}/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"status":"HIDDEN"}
+
+### Category still has recipes → 409
+DELETE {{base}}/api/categories/{{categoryId}}
+Authorization: Bearer {{adminToken}}
+
+### Admin: users and statistics
+GET {{base}}/api/admin/users
+Authorization: Bearer {{adminToken}}
+
+###
+GET {{base}}/api/admin/stats
+Authorization: Bearer {{adminToken}}

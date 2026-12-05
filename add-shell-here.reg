@@ -1,0 +1,15 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\PowerShellHere]
+@="Open PowerShell here"
+"Icon"="powershell.exe"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\PowerShellHere\command]
+@="powershell.exe -NoExit -Command Set-Location -LiteralPath '%V'"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\GitBashHere]
+@="Open Git Bash here"
+"Icon"="C:\\Program Files\\Git\\git-bash.exe"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\GitBashHere\command]
+@="\"C:\\Program Files\\Git\\git-bash.exe\" \"--cd=%V\""
